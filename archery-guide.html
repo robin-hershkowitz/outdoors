@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beginner's guide to archery · Field notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0E8; --card:#F7F9F4; --ink:#1E2A21; --muted:#56675A;
+  --hemlock:#2E4A37; --moss:#8FA283; --blaze:#F0621A; --line:#C8D1C1;
+  --archery:#6E8B5E; --gun:#F0621A; --primitive:#8A5A3B; --game:#4E6B57; --water:#3F7A9C;
+  --serif:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --sans:"Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141D17; --card:#1B261E; --ink:#E4ECE1; --muted:#9DAF9F;
+    --hemlock:#A8C8B0; --moss:#5F7555; --blaze:#FF7D35; --line:#2C3B2F;
+    --archery:#7FA06D; --primitive:#B07A55; --game:#7FA58A; --water:#6FA9CB;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--hemlock);text-underline-offset:3px}
+a:hover{color:var(--blaze)}
+:focus-visible{outline:3px solid var(--blaze);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h2{font-size:1.7rem;margin-bottom:6px}
+h3{font-size:1.2rem;font-weight:500;margin-bottom:10px}
+.lede{color:var(--muted);max-width:65ch;margin:0 0 20px}
+.small{font-size:.875rem}
+
+/* Hero: season band */
+header{padding:48px 0 24px;border-bottom:6px solid var(--blaze)}
+header h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.01em}
+header p{max-width:60ch;margin:8px 0 0;color:var(--muted)}
+.band{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 16px 12px;overflow-x:auto}
+.band-grid{position:relative;display:grid;grid-template-columns:190px 1fr;row-gap:8px;align-items:center;min-width:680px}
+.group{grid-column:1/-1;font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-top:8px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.group:first-child{margin-top:0}
+.band-label{font-size:.88rem;font-weight:600;padding-right:8px}
+.band-label span{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.months{grid-column:2;display:grid;grid-template-columns:repeat(12,1fr);font-size:.75rem;color:var(--muted);padding-top:4px}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none}
+.today span{position:absolute;top:-16px;left:4px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.band-note{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+
+main{padding:48px 0 60px;display:grid;gap:56px}
+main > section{min-width:0}
+
+.flag{margin-top:12px;padding:10px 12px;border-left:4px solid var(--blaze);background:var(--paper);font-size:.88rem}
+
+/* Fishing spots */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--serif);font-weight:700;font-size:1rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.mi{font-family:var(--serif);font-weight:700;white-space:nowrap}
+td.links a{display:block;white-space:nowrap}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--water);color:var(--water);margin:2px 4px 0 0}
+
+/* Resources */
+.res{display:flex;gap:18px;align-items:flex-start}
+.res .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.res .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--moss);border-radius:6px;padding:14px 16px 10px}
+.res ul{list-style:none;margin:0;padding:0}
+.res li{padding:7px 0;font-size:.95rem;border-top:1px solid var(--line)}
+.res li:first-child{border-top:0;padding-top:2px}
+.res li a{font-weight:600}
+.res li span{display:block;font-size:.82rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.res h3{margin-bottom:8px}
+footer{padding:20px 0 40px;font-size:.8rem;color:var(--muted)}
+
+/* ===== Fall finish ===== */
+main.wrap{padding:52px 20px 64px}
+a{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:root{
+  --paper:#F3EDE1; --card:#FBF7EF; --ink:#2A2118; --muted:#6E5E4E; --line:#DDD0BC;
+  --maple:#B7351F; --pumpkin:#E0701C; --gold:#D6A01E; --cranberry:#8C2741; --olive:#66772D; --bark:#6A4428;
+  --hemlock:#34503B; --moss:#8E9A5C; --blaze:#E0701C;
+  --archery:#66772D; --gun:#E0701C; --primitive:#6A4428; --game:#8C2741; --water:#3D7896;
+  --fall:linear-gradient(90deg,var(--cranberry),var(--maple) 25%,var(--pumpkin) 50%,var(--gold) 75%,var(--olive));
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12%201.5c4.6%204.2%207%208.4%207%2012.3A7%207%200%200%201%2012.8%2021v1.5h-1.6V21A7%207%200%200%201%205%2013.8c0-3.9%202.4-8.1%207-12.3z'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1C1712; --card:#261F18; --ink:#F1E7D8; --muted:#BBA88F; --line:#3C3126;
+    --maple:#E0553A; --pumpkin:#F28A38; --gold:#E9B940; --cranberry:#C9506D; --olive:#9DB04E; --bark:#B07D52;
+    --hemlock:#E9B940; --moss:#7C8750; --blaze:#F28A38;
+    --archery:#9DB04E; --gun:#F28A38; --primitive:#B07D52; --game:#C9506D; --water:#6FA9CB;
+  }
+}
+html,body{background:var(--paper) var(--grain)}
+a{color:var(--ink);text-decoration-color:var(--pumpkin)!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
+a:hover{color:var(--maple)}
+
+header{position:relative;overflow:hidden;border-bottom:0;padding-bottom:40px;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(224,112,28,.22),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(140,39,65,.14),transparent 60%),var(--grain)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--fall)}
+header h1{color:var(--cranberry);position:relative}
+header p{position:relative}
+.leaves{position:absolute;right:-20px;top:-10px;width:min(46vw,440px);height:100%;pointer-events:none;opacity:.9}
+@media (max-width:640px){.leaves{opacity:.35}}
+
+h2{display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:22px;height:22px;flex:none;background:var(--c,var(--maple));-webkit-mask:var(--leaf) center/contain no-repeat;mask:var(--leaf) center/contain no-repeat;transform:rotate(-20deg)}
+main > section:nth-of-type(6n+1){--c:var(--maple)}
+main > section:nth-of-type(6n+2){--c:var(--pumpkin)}
+main > section:nth-of-type(6n+3){--c:var(--gold)}
+main > section:nth-of-type(6n+4){--c:var(--olive)}
+main > section:nth-of-type(6n+5){--c:var(--cranberry)}
+main > section:nth-of-type(6n+6){--c:var(--bark)}
+
+.band{background:var(--card);box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(106,68,40,.45)}
+.group{color:var(--bark);border-bottom:2px solid transparent;border-image:var(--fall) 1}
+.bar{box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+
+.res .card{border-top:5px solid var(--c2,var(--maple));box-shadow:0 10px 22px -18px rgba(106,68,40,.5);background:linear-gradient(180deg,color-mix(in srgb,var(--c2,var(--maple)) 7%,var(--card)),var(--card) 90px)}
+.res .card[data-i="0"]{--c2:var(--maple)}
+.res .card[data-i="1"]{--c2:var(--pumpkin)}
+.res .card[data-i="2"]{--c2:var(--gold)}
+.res .card[data-i="3"]{--c2:var(--olive)}
+.res .card[data-i="4"]{--c2:var(--cranberry)}
+.res .card[data-i="5"]{--c2:var(--bark)}
+.res h3{border-bottom:0;padding-bottom:0;color:var(--c2)}
+
+
+.flag{border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card));border-radius:0 6px 6px 0}
+
+.tbl{box-shadow:0 10px 22px -18px rgba(106,68,40,.5)}
+th{background:linear-gradient(90deg,color-mix(in srgb,var(--pumpkin) 18%,var(--card)),color-mix(in srgb,var(--gold) 14%,var(--card)));color:var(--bark)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--gold) 5%,transparent)}
+td.mi{color:var(--pumpkin)}
+.tag{border:0;color:var(--card);background:var(--olive)}
+.tag.t-trout,.tag.t-bass,.tag.t-pike,.tag.t-lake{background:var(--water)}
+.tag.t-deer,.tag.t-archery{background:var(--maple)}
+.tag.t-turkey,.tag.t-pheasant,.tag.t-upland{background:var(--cranberry)}
+.tag.t-waterfowl,.tag.t-small{background:var(--bark)}
+.tag.t-refuge,.tag.t-lottery,.tag.t-seasonal,.tag.t-dcr{background:var(--gold);color:#2A2118}
+
+footer{border-top:8px solid transparent;border-image:var(--fall) 1;padding-top:18px}
+
+
+/* ===== Guide page ===== */
+header{padding:40px 0 32px}
+.back{display:inline-block;margin-bottom:14px;font-size:.9rem;font-weight:600;position:relative}
+main.guide{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start;padding:44px 20px 64px}
+@media (max-width:860px){main.guide{grid-template-columns:1fr}.toc{position:static!important}}
+.toc{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--pumpkin);border-radius:6px;padding:14px 16px;font-size:.9rem}
+.toc h3{color:var(--bark);margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px}
+.toc li{padding:3px 0}
+article{max-width:72ch;display:grid;gap:44px}
+article > section{min-width:0}
+article h2{margin-bottom:12px}
+article h3{margin:22px 0 8px;color:var(--bark)}
+article p{margin:0 0 12px}
+article ul,article ol{margin:0 0 12px;padding-left:22px}
+article li{margin:0 0 6px}
+.steps > li{padding-left:4px;margin-bottom:10px}
+.steps > li::marker{font-family:var(--serif);font-weight:700;color:var(--maple)}
+article table{min-width:520px}
+article .tbl{margin:4px 0 14px}
+.sources li{font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="./">&larr; Back to Field notes</a>
+    <h1>Beginner's guide to archery</h1>
+    <p>Form, aiming, common mistakes and a practice plan. Cues are written for a right-handed archer (bow in the left hand); if you shoot left-handed, flip everything.</p>
+  </div>
+</header>
+
+<main class="wrap guide">
+  <nav class="toc" aria-label="Contents">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#before">Before you shoot</a></li>
+      <li><a href="#gear">Gear basics</a></li>
+      <li><a href="#safety">Range safety</a></li>
+      <li><a href="#form">Best form</a></li>
+      <li><a href="#aim">How to aim</a></li>
+      <li><a href="#mistakes">Mistakes and fixes</a></li>
+      <li><a href="#practice">Practice plan</a></li>
+      <li><a href="#hunting">Bowhunting in MA</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <section>
+      <p class="lede" style="margin:0">Archery rewards one thing above everything else: <strong>doing the exact same thing every shot</strong>. Small differences in how you stand, grip or release turn into big differences on the target.</p>
+    </section>
+
+    <section id="before" aria-labelledby="h-before">
+      <h2 id="h-before">1. Before you shoot</h2>
+
+      <h3>Find your dominant eye (do this first)</h3>
+      <p>Whether you buy a right- or left-handed bow should follow your <strong>dominant eye</strong>, not just your writing hand. Roughly two-thirds of people are right-eye dominant, and about a quarter of people are "cross-dominant" (dominant eye on the opposite side from dominant hand).</p>
+      <p><strong>Quick test (about 30 seconds):</strong></p>
+      <ol>
+        <li>Pick an object 20 to 30 feet away.</li>
+        <li>Extend both arms and make a small triangle with your thumbs and index fingers.</li>
+        <li>With both eyes open, frame the object in the triangle.</li>
+        <li>Slowly bring your hands back toward your face while keeping the object in view. They will drift to your dominant eye.</li>
+        <li>Double-check: frame the object again and close one eye. If the object jumps out of the triangle, the eye you closed is the dominant one.</li>
+      </ol>
+      <p><strong>If you're cross-dominant</strong>, you have two options: shoot a bow matched to your dominant eye (most coaches suggest this for true beginners, since you have no habits to unlearn), or shoot with your dominant hand and close or patch the dominant eye while aiming. Re-learning later is a real pain, so settle this before buying anything.</p>
+
+      <h3>Pick a light draw weight</h3>
+      <p>Draw weight is the force (in pounds) needed to pull the string to full draw. <strong>Too heavy is the most common beginner mistake</strong>: it wrecks form, causes shaking and fatigue, and can cause injury. Start light and work up.</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Recurve (you hold 100% of the weight)</th><th>Compound (let-off reduces holding weight)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Adult women, starting</strong></td><td>~15 to 25 lb</td><td>~25 to 35 lb for target shooting</td></tr>
+          <tr><td><strong>Adult men, starting</strong></td><td>~25 to 35 lb</td><td>~30 to 40 lb</td></tr>
+          <tr><td><strong>For context</strong></td><td>Olympic women average roughly 40 lb</td><td>Many compounds let off 70 to 80% at full draw</td></tr>
+        </tbody>
+      </table></div>
+      <p>A useful self-check: if you can't draw smoothly with the arrow level, or you shake at full draw, the bow is too heavy. Recurve limbs can be swapped for heavier ones later; most beginner compounds adjust over a wide range with an Allen wrench.</p>
+
+      <h3>Know your draw length</h3>
+      <p>Stand with arms straight out to the sides, measure fingertip to fingertip (your "wingspan") in inches, and divide by 2.5. A 70" wingspan gives about a 28" draw. This matters most for compound bows (they're set to a specific draw length) and for arrow length. A draw length that's too long tends to cause string slap and a bow arm that drops or swings at the shot.</p>
+
+      <h3>Take a lesson before you buy</h3>
+      <p>An intro class or a session at a pro shop or range is the fastest way to start. You'll try both bow styles, get your eye dominance and draw length checked, and learn range etiquette. Most beginner classes need <strong>no prior experience</strong> and provide equipment. Shops will also match arrows to your bow (arrow "spine," or stiffness, has to suit your draw weight and length).</p>
+    </section>
+
+    <section id="gear" aria-labelledby="h-gear">
+      <h2 id="h-gear">2. Gear basics</h2>
+      <h3>Recurve vs. compound</h3>
+      <ul>
+        <li><strong>Recurve</strong> (and longbow, the simplest "traditional" bow): you hold the full draw weight at anchor, so it demands more of your form, but it teaches fundamentals cleanly and is the Olympic bow. Usually shot with fingers.</li>
+        <li><strong>Compound</strong>: cams and cables reduce the weight you hold at full draw, which makes holding steady and aiming far easier. It's the most common choice for bowhunting and is usually shot with a mechanical release aid and a peep sight.</li>
+        <li>The fundamentals (stance, alignment, anchor, release, follow-through) are the same for both.</li>
+      </ul>
+      <h3>Essentials for a first setup</h3>
+      <ul>
+        <li>Bow matched to your eye dominance, draw weight and draw length</li>
+        <li>Arrows matched to the bow (spine and length set by a shop), with <strong>field points</strong> for practice</li>
+        <li>Armguard (protects your bow-arm forearm from string slap)</li>
+        <li>Finger tab or shooting glove (recurve/longbow), or a release aid (compound)</li>
+        <li>A target rated for your bow, plus a safe backstop</li>
+        <li>Optional but helpful: a bow sight, a finger or wrist sling (lets you keep a relaxed bow hand without dropping the bow), a quiver, and a bow stringer for recurves</li>
+      </ul>
+      <h3>Equipment rules</h3>
+      <ul>
+        <li><strong>Never dry-fire</strong> (release the string without an arrow). It can destroy the bow and hurt you.</li>
+        <li>Inspect arrows before shooting: flex each one gently and check for cracks, especially carbon arrows. Discard damaged ones.</li>
+        <li>Re-sight your bow any time you change arrows, draw weight, draw length or sight.</li>
+      </ul>
+    </section>
+
+    <section id="safety" aria-labelledby="h-safety">
+      <h2 id="h-safety">3. Range safety</h2>
+      <ul>
+        <li>Only nock an arrow when you're on the shooting line and it's your turn to shoot. Point the bow downrange at all times.</li>
+        <li>Draw with the arrow roughly level. Never "sky draw" (pointing the arrow high in the air while drawing).</li>
+        <li>Never shoot at anything you can't positively identify, and always know what's behind your target.</li>
+        <li>Walk, don't run, to retrieve arrows. Approach the target from the side, and make sure no one is standing behind arrows being pulled.</li>
+        <li>Pull arrows with one hand braced flat against the target and the other gripping the shaft close to the target face.</li>
+      </ul>
+      <h3>Standard range whistle commands</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Whistle</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2 blasts</strong></td><td>Step up to the shooting line</td></tr>
+          <tr><td><strong>1 blast</strong></td><td>Begin shooting</td></tr>
+          <tr><td><strong>3 blasts</strong></td><td>Bows down, go retrieve arrows</td></tr>
+          <tr><td><strong>5 or more</strong></td><td><strong>STOP immediately.</strong> Let down, take the arrow off the string</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="form" aria-labelledby="h-form">
+      <h2 id="h-form">4. Best form: the shot sequence</h2>
+      <p>Coaching programs package this as "9 Steps" or "11 Steps to the 10-Ring" (NASP, USA Archery, 4-H). The idea is the same: a fixed routine you repeat every shot. Early on, a full shot can take 20 to 30 seconds; that's normal.</p>
+      <ol class="steps">
+        <li><strong>Stance.</strong> Straddle the shooting line, one foot on each side, feet about shoulder-width apart. Start with a square ("even") stance: a line across your toes points at the target. Stand tall, weight balanced (very slightly forward is fine), knees soft, not locked.</li>
+        <li><strong>Nock the arrow.</strong> Snap the nock onto the string at the nocking point, with the odd-colored "index" vane facing away from the bow.</li>
+        <li><strong>Set your hook (string hand).</strong> Recurve: either split-finger (index finger above the arrow, middle and ring below), which is standard with a sight, or three-under (all three below), which many beginners find easier for barebow aiming. Place the string in the first joint of the fingers, with even pressure across all three. Keep the back of your hand flat and relaxed. Compound: clip on the release and wrap your hand around it loosely.</li>
+        <li><strong>Set your grip (bow hand).</strong> The bow should sit against the meaty pad at the base of your thumb, with the grip running along your hand's "lifeline," knuckles angled about 45 degrees. Push from that pad; let your fingers stay loose. <strong>Don't grab the bow like a pistol grip</strong>: squeezing twists (torques) the bow and throws arrows sideways. Turn your bow-arm elbow outward so the inside of your forearm is out of the string's path.</li>
+        <li><strong>Set up and raise the bow.</strong> Turn your head toward the target and keep it there. Raise the bow with your shoulders low and relaxed (no shrugging). Your shoulders should be in line with the target, so an arrow laid across your shoulder blades would point at it.</li>
+        <li><strong>Draw.</strong> Pull straight back, arrow roughly level, using your <strong>back muscles</strong> rather than your arm. Think of drawing your shoulder blade toward your spine while the bow arm pushes toward the target. At full draw, your bow arm, shoulders and drawing elbow should form a straight line (the "T-form").</li>
+        <li><strong>Anchor.</strong> Bring your string hand to the same spot on your face every single time; the anchor is your rear sight. Common anchors: under the chin (Olympic style, hand under the jaw with the string touching the chin and tip of the nose), or the corner of the mouth (common for barebow/traditional). Compound: a consistent hand position on the jaw, string touching the nose, peep aligned.</li>
+        <li><strong>Aim.</strong> Hold steady and settle your sight pin or arrow point on the spot (see <a href="#aim">How to aim</a>). Keep your back engaged; don't let the string creep forward.</li>
+        <li><strong>Release.</strong> Recurve: keep pulling back with your back and simply <strong>relax the string fingers</strong> so the string pushes them out of the way. Don't open your hand deliberately or yank it away. Compound: build back tension until the release fires as a surprise.</li>
+        <li><strong>Follow-through.</strong> Stay in position until the arrow hits. Your string hand should travel straight back along your face, ending near your shoulder or behind your ear, fingers relaxed. Your bow arm keeps pushing toward the target. A good check: did you see the arrow hit? If not, you probably dropped out of the shot.</li>
+        <li><strong>Reflect.</strong> After every arrow, note one thing about how the shot <em>felt</em>, not just where it landed. Then repeat.</li>
+      </ol>
+      <div class="flag"><strong>Mimic before you shoot.</strong> Coaches recommend practicing the full sequence without an arrow first (just the motions, no drawn bow, or with an exercise band). Many top archers still do this as a warm-up.</div>
+    </section>
+
+    <section id="aim" aria-labelledby="h-aim">
+      <h2 id="h-aim">5. How to aim</h2>
+      <p><strong>Form comes before aiming.</strong> Perfect aim with inconsistent form still scatters arrows; consistent form with mediocre aim produces tight groups you can then move. As a beginner, judge yourself by <strong>group size</strong>, not by whether you hit the center.</p>
+      <h3>General principles (any style)</h3>
+      <ul>
+        <li><strong>Aim small, miss small.</strong> Focus on the smallest spot you can see clearly, not "the target" in general.</li>
+        <li><strong>Your anchor is your rear sight.</strong> If the anchor moves, your aim moves, even if the front sight is perfect.</li>
+        <li><strong>Keep the bow vertical.</strong> Tilting (canting) the bow sends arrows sideways. Many sights have a level bubble: check it during every shot until it becomes automatic.</li>
+        <li><strong>Don't force the pin onto the spot.</strong> Everyone's sight picture moves a little. Let it float around the center and keep executing the shot. Trying to "snap" the shot off the instant the pin touches the bullseye leads to punching or plucking, and eventually target panic.</li>
+      </ul>
+      <h3>Aiming with a sight</h3>
+      <p>A sight is the easiest and most precise method for beginners.</p>
+      <ol>
+        <li>At anchor, look through the string (recurve) or peep (compound). On a compound, center the sight housing inside the peep so the two circles are concentric.</li>
+        <li>Bring the pin roughly onto the target, check the level bubble, then settle the pin on your exact spot.</li>
+        <li>Choose a focus style and stick with it: <strong>target focus</strong> (eyes on the spot, pin slightly blurry, trusting your brain to center it) or <strong>pin focus</strong> (pin sharp, spot slightly blurry). Both work.</li>
+        <li>Execute the release while the pin floats on the spot.</li>
+      </ol>
+      <p><strong>Sighting in: "follow the arrow."</strong> Move the sight pin (or housing) in the same direction the arrows are missing. Arrows grouping low and right? Move the pin down and right.</p>
+      <ol>
+        <li>Start close (5 to 10 yards) to make sure you hit the target at all, then move to your main distance (often 20 yards).</li>
+        <li>Shoot a group of 3 to 4 arrows before adjusting. Never adjust off a single arrow; one bad shot is form, not sight.</li>
+        <li>Adjust windage (left/right) first, then elevation, a little at a time.</li>
+        <li>Repeat at each distance you shoot. Multi-pin compound sights are commonly set at 10-yard steps (20, 30, 40...).</li>
+      </ol>
+      <h3>Aiming without a sight (barebow and traditional)</h3>
+      <p>Barebow archers use the arrow point itself as the sight. There are three main methods:</p>
+      <ul>
+        <li><strong>Gap shooting.</strong> Place the arrow point a set distance ("gap") below or above the spot you want to hit, depending on distance. At one distance, your "point-on" distance, the point sits right on the spot. Closer than that, you hold under; farther, you hold over. You learn your gaps by shooting at known distances. Gap shooting is predictable and is a common recommendation for beginners who want to shoot without a sight.</li>
+        <li><strong>String walking.</strong> Instead of moving the point on the target, you keep the point on the spot and move your hook down the string by set amounts for each distance. Precise, popular in barebow competition; requires a three-under hook.</li>
+        <li><strong>Instinctive shooting.</strong> No conscious aiming: you focus hard on the spot and let your subconscious place the arrow, like throwing a ball. It's fast and popular with traditional bowhunters at short range, but it takes many months of high-volume practice to develop and is generally less precise at longer distances. Cross-dominant shooters sometimes prefer it.</li>
+      </ul>
+      <p>A practical path: start with a sight or gap shooting while your form is forming, then experiment with other methods once your shot is consistent.</p>
+    </section>
+
+    <section id="mistakes" aria-labelledby="h-mistakes">
+      <h2 id="h-mistakes">6. Common mistakes and fixes</h2>
+      <p>Rule of thumb from coaching manuals: <strong>fix one fault at a time</strong>, starting with the biggest one. Directions below assume a right-handed archer.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Shaking at full draw, can't hold, arrow points up while drawing</td><td>Draw weight too heavy</td><td>Drop weight. Seriously. Build up later.</td></tr>
+          <tr><td>Arrows grouping left (recurve)</td><td>Tense bow hand (torque), collapsing bow arm, or plucking the string</td><td>Relax the bow hand; keep pushing toward the target through the shot; let the string hand slide straight back along your face</td></tr>
+          <tr><td>Arrows scattered left and right</td><td>Gripping/torquing the bow, canting</td><td>Low-wrist relaxed grip on the thumb pad, use a sling; check the level</td></tr>
+          <tr><td>Arrows scattered up and down</td><td>Dropping the bow arm, inconsistent grip pressure, inconsistent finger pressure on the string, changing anchor</td><td>Hold the follow-through until impact; even pressure on all three fingers; same anchor every shot</td></tr>
+          <tr><td>String slaps your forearm</td><td>Grip in the palm, elbow rotated in, draw length too long</td><td>Grip on the thumb pad with knuckles at 45 degrees, rotate elbow out, check draw length, wear an armguard</td></tr>
+          <tr><td>Hand flies away from face at release (plucking)</td><td>Opening the hand or pulling sideways instead of relaxing</td><td>Keep pulling with the back and just relax the fingers; hand stays in contact with the face</td></tr>
+          <tr><td>"Punching" the shot the moment the pin hits center</td><td>Anticipating the shot; early target panic</td><td>Let the pin float; blank-bale drill (below); shoot a sequence, not a moment</td></tr>
+          <tr><td>Arrow falls off the rest while drawing</td><td>Curling the index finger or twisting the string with your hook</td><td>Relax the hook, keep the back of the hand flat</td></tr>
+          <tr><td>Watching the arrow fly and dropping the bow</td><td>No follow-through</td><td>Freeze until you hear the arrow hit</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Arrow flight clues</strong> (if form is solid): arrows that wobble up and down ("porpoising") often point to a nocking point that's too low or a release that pushes down on the nock; side-to-side wobble ("fishtailing") can mean arrows that are too weak (under-spined) for the bow. A pro shop can tune this.</p>
+    </section>
+
+    <section id="practice" aria-labelledby="h-practice">
+      <h2 id="h-practice">7. Practice plan and tips</h2>
+      <ul>
+        <li><strong>Start close.</strong> Shoot at 5 to 10 yards while learning the sequence. Distance comes later, once your groups tighten.</li>
+        <li><strong>Blank bale.</strong> From a few feet away from a big target with no face on it, shoot with only your form to think about (some archers close their eyes after drawing). It's the best cure for form problems and early target panic.</li>
+        <li><strong>Draw, anchor, let down.</strong> Draw to anchor, hold, then slowly let the string back down without shooting. Builds control and strength, and teaches you that you never <em>have</em> to shoot a bad shot. If something feels wrong at anchor, let down and restart.</li>
+        <li><strong>Groups, then moves.</strong> Shoot 3 to 6 arrows per "end" and look at the group, not individual arrows.</li>
+        <li><strong>Quality over volume.</strong> Stop when your form starts to break down. Short frequent sessions beat one long exhausting one, especially early on.</li>
+        <li><strong>Film yourself</strong> from behind and from the side (or use a mirror). Compare to the checklist in <a href="#form">Best form</a>.</li>
+        <li><strong>Mimic as a warm-up.</strong> Run through the sequence a few times before your first arrow.</li>
+        <li><strong>Warm up your shoulders</strong>, especially before heavier draw weights or in cold weather.</li>
+        <li><strong>Get coached.</strong> A credentialed coach (USA Archery Level 1/2, NFAA) or a good pro shop can spot in minutes what takes months alone.</li>
+        <li><strong>Mental game.</strong> Run the same pre-shot routine every time and think about <em>process</em> (back tension, relaxed hand) rather than outcome ("don't miss").</li>
+      </ul>
+    </section>
+
+    <section id="hunting" aria-labelledby="h-hunting">
+      <h2 id="h-hunting">8. If you're heading toward bowhunting in Massachusetts</h2>
+      <p>Target archery is the best way to start: learn form at the range first, then build toward hunting. Key Massachusetts rules to know (verify on mass.gov each season, since details change):</p>
+      <ul>
+        <li><strong>Draw weight minimum:</strong> bows (recurve, longbow, compound) used for deer, bear and turkey must have a draw weight of <strong>at least 40 lb</strong> at 28 inches or at peak draw. Plan to learn on a lighter bow and work up to this; don't start at 40+.</li>
+        <li><strong>Archery Stamp:</strong> required (in addition to your hunting license) to hunt deer during archery season. Massachusetts does <strong>not</strong> require a separate bowhunting course to buy the stamp, but you still need to pass Basic Hunter Education for your first hunting license.</li>
+        <li><strong>Broadheads:</strong> hunting arrows must have well-sharpened steel broadheads at least 7/8 inch wide. Practice with broadheads before the season; they can fly differently from field points.</li>
+        <li><strong>Other seasons:</strong> you can bowhunt deer during shotgun and primitive firearms seasons too, but you must follow those seasons' rules (including blaze orange, and a Primitive Firearms Stamp for that season).</li>
+        <li><strong>Crossbows</strong> are permit-only (generally for hunters with disabilities).</li>
+        <li><strong>Practice in your hunting clothes.</strong> MassWildlife suggests shooting in all your layers; you may need to lower your draw weight a bit for cold-weather gear.</li>
+        <li><strong>Ethical range:</strong> most bowhunters keep shots well inside the distance where they can reliably group. Many traditional hunters stay at about 25 yards or less.</li>
+      </ul>
+      <p>The free online bowhunter course from the International Bowhunter Education Program (IBEP) is a good optional add-on: not required in Massachusetts, but some other states (and some properties) require it.</p>
+    </section>
+
+    <section id="sources" aria-labelledby="h-sources">
+      <h2 id="h-sources">Sources</h2>
+      <ul class="sources">
+        <li>Archery 360 / USA Archery: <a href="https://archery360.com/2023/09/12/form-tips-for-beginners-part-1/">Form Tips for Beginners, Part 1</a> and <a href="https://archery360.com/2023/09/21/focus-on-the-peep-form-tips-for-beginners-part-2/">Part 2</a></li>
+        <li><a href="https://www.naspschools.org/11-steps-to-archery-success/">NASP: 11 Steps to Archery Success</a></li>
+        <li>Human Kinetics: <a href="https://us.humankinetics.com/blogs/excerpt/improve-your-shooting-recurve">Nine Steps to the 10-Ring</a>, <a href="https://us.humankinetics.com/blogs/excerpt/mimicking-a-t-form-shot">Mimicking a T-Form Shot</a>, <a href="https://us.humankinetics.com/blogs/excerpt/a-well-defined-shot-sequence-increases-the-probability-of-a-consistent-outcome">shot sequence</a></li>
+        <li>Mississippi State Extension: <a href="https://extension.msstate.edu/sites/default/files/document/2025-10/P1564_web_1.pdf">Introduction to Basic Archery</a> and <a href="https://accessibility.extension.msstate.edu/publications/the-process-archery">The Process of Archery</a></li>
+        <li>Easton Foundations (ESDF): <a href="https://www.esdf.org/discover-archery/what-is-eye-dominance">What Is Eye Dominance?</a> and <a href="https://www.esdf.org/draw-weight">Draw Weight</a></li>
+        <li><a href="https://archery360.com/2023/09/26/archers-choice-go-left-or-right/">Archery 360: Archer's Choice, Go Left or Right?</a></li>
+        <li>Lancaster Archery: <a href="https://lancasterarchery.com/blogs/guides-and-information/how-to-choose-your-first-bow-beginner-archery-guide">How to Choose Your First Bow</a> and <a href="https://lancasterarchery.com/blogs/guides-and-information/5-common-mistakes-that-will-keep-you-out-of-the-x">5 Common Mistakes</a></li>
+        <li><a href="https://1source.basspro.com/news-tips/archery/5039/bow-buyers-guide-women-and-youth">Bass Pro: Bow Buyer's Guide for Women</a></li>
+        <li>Sportsman's Warehouse: <a href="https://www.sportsmans.com/bow-draw-length-chart">Draw Length Charts</a> and <a href="https://www.sportsmans.com/learn/archery/how-to-aim-a-bow-and-arrow">How to Aim a Bow</a></li>
+        <li>Archery 360: <a href="https://archery360.com/2020/07/23/how-to-fix-common-archery-issues/">How to Fix Common Archery Issues</a> and <a href="https://archery360.com/2025/12/18/how-to-find-and-fix-basic-recurve-form-mistakes/">Basic Recurve Form Mistakes</a></li>
+        <li><a href="https://www.3riversarchery.com/blog/basic-shooting-methods-traditional-archery/">3Rivers Archery: Shooting Methods for Traditional Archery</a></li>
+        <li><a href="https://improveyourarchery.com/how-to-aim-a-bow/">Improve Your Archery: How to Aim a Bow</a></li>
+        <li><a href="https://www.onxmaps.com/hunt/blog/how-to-sight-in-a-bow">onX: How to Sight in a Bow</a></li>
+        <li><a href="https://nrafamily.org/content/bow-set-up-basics">NRA Family: Bow Set-Up Basics</a></li>
+        <li>MassWildlife: <a href="https://www.mass.gov/info-details/general-hunting-regulations">General hunting regulations</a>, <a href="https://www.mass.gov/service-details/deer-hunting-regulations">Deer hunting regulations</a>, <a href="https://www.mass.gov/service-details/who-needs-a-hunting-license-permits-and-stamps">Licenses, permits and stamps</a>, <a href="https://www.mass.gov/info-details/primitive-firearms-deer-season-hunting-tips">Primitive firearms season tips</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">Field notes · <a href="./">Back to the dashboard</a></div>
+</footer>
+
+</body>
+</html>
